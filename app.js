@@ -135,6 +135,7 @@
     if (!d.name) { err = 'Please add your name.'; bad = f.name; }
     else if (d.phone.replace(/\D/g, '').length < 10) { err = 'Please add a phone number we can ring you back on.'; bad = f.phone; }
     else if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err = 'That email doesn\'t look right.'; bad = f.email; }
+    else if (d.car.length < 2) { err = 'Please tell us your car (make and model) so we can price it.'; bad = f.car; }
     else if (!f.consent.checked) { err = 'Please tick the box so we can contact you about your enquiry.'; bad = f.consent; }
     if (err) { show('err', esc(err)); if (bad && bad.focus) bad.focus(); return; }
 
