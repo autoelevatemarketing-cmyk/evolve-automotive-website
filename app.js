@@ -155,7 +155,7 @@
       show('ok', '<strong style="font-size:18px">Thanks ' + esc(d.first_name) + ', that\'s with us.</strong><br>Reuben will be in touch shortly with your exact price and the next free dates. Can\'t wait? <a href="' + tel + '">Call ' + esc(telD) + '</a>.');
       status.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
       try { window.dispatchEvent(new CustomEvent('ev:enquiry', { detail: { service: d.service, budget: d.budget, timeline: d.timeline } })); } catch (e) {}
-      try { if (window.fbq) window.fbq('track', 'Lead', { content_name: d.service || 'Enquiry' }); } catch (e) {}
+      // The Lead event goes to Meta from GHL (Conversions API), the same way Facebook form leads do, so the Pixel doesn't send a second one.
     }).catch(function () {
       submit.disabled = false; submit.style.opacity = '1'; submit.textContent = label;
       show('err', 'Sorry, that didn\'t send. Please <a href="' + tel + '">call ' + esc(telD) + '</a> or email <a href="mailto:sales@evolve-automotive.com">sales@evolve-automotive.com</a> and we\'ll get straight back to you.');
