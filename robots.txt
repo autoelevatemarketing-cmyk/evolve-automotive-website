@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://go.evolve-automotive.uk/sitemap.xml
